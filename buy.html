@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Book Description Box */
+        .book-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .book-box img {
+            width: 150px;
+            height: auto;
+            border-radius: 5px;
+            margin-right: 20px;
+        }
+
+        .book-details {
+            max-width: 400px;
+        }
+
+        .book-details h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #333;
+        }
+
+        .book-details p {
+            font-size: 16px;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .book-details .price {
+            font-size: 18px;
+            color: #e44d26;
+            font-weight: bold;
+        }
+
+        /* Add to Cart Button */
+        .add-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .add-btn:hover {
+            background-color: #218838;
+        }
+
+        /* Buy Details Form */
+        .buy-form {
+            display: none;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        .buy-form h3 {
+            margin-bottom: 10px;
+        }
+
+        .buy-form input, .buy-form select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .buy-form button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .buy-form button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Quantity Input */
+        .quantity-box {
+            display: flex;
+            align-items: center;
+        }
+
+        .quantity-box input {
+            width: 60px;
+            text-align: center;
+            font-size: 16px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar-1">
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact us</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </div>
+
+    <div class="content">
+        <h1>Login</h1>
+        <p>Welcome to your account</p>
+
+        <!-- Book Description Box -->
+        <div class="book-box">
+            <img src="images/0385687303.jpg" alt="Book Image">
+            <div class="book-details">
+                <h2>The Power of Habit</h2>
+                <p>Author: Charles Duhigg</p>
+                <p>Genre: Self-Help, Psychology</p>
+                <p>Discover how habits shape our lives and how to change them effectively.</p>
+                <p class="price">LKR 2677.50</p>
+                <button class="add-btn" onclick="showBuyForm()">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Buy Details Form -->
+        <div class="buy-form" id="buyForm">
+            <h3>Buy Details</h3>
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+            
+            <label for="address">Address:</label>
+            <input type="text" id="address" placeholder="Enter your address" required>
+            
+            <label for="payment">Payment Method:</label>
+            <select id="payment">
+                <option value="credit">Credit Card</option>
+                <option value="paypal">PayPal</option>
+                <option value="cod">Cash on Delivery</option>
+            </select>
+
+            <!-- Quantity Selector -->
+            <label for="quantity">Quantity:</label>
+            <div class="quantity-box">
+                <input type="number" id="quantity" value="1" min="1" max="10" onchange="updateTotal()">
+            </div>
+
+            <!-- Total Price -->
+            <p><strong>Total: $<span id="totalPrice">14.99</span></strong></p>
+
+            <button onclick="submitForm()">Submit Order</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h3>About Us</h3>
+                <p>We are a small, independent bookshop dedicated to providing a wide range of books to our community. Our mission is to foster a love of reading and learning in people of all ages.</p>
+            </div>
+            <div class="footer-section contact">
+                <h3>Contact Us</h3>
+                <a href="mailto:nethmirambukge@gmail.com"><p>Email: nethmirambukge@gmail.com</p></a>
+                <p>Phone: (123) 456-7890</p>
+                <p>Address: 123 Book St, Matara City</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Bookshop. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let bookPrice = 14.99; // Price of a single book
+
+        function showBuyForm() {
+            document.getElementById("buyForm").style.display = "block";
+        }
+
+        function updateTotal() {
+            let quantity = document.getElementById("quantity").value;
+            let totalPrice = bookPrice * quantity;
+            document.getElementById("totalPrice").innerText = totalPrice.toFixed(2);
+        }
+
+        function submitForm() {
+            let quantity = document.getElementById("quantity").value;
+            let totalPrice = bookPrice * quantity;
+            alert(`Your order has been placed successfully! Total: $${totalPrice.toFixed(2)}`);
+            document.getElementById("buyForm").style.display = "none";
+        }
+    </script>
+</body>
+</html>
